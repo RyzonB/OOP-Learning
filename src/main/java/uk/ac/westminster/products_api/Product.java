@@ -16,8 +16,7 @@ public abstract class Product {
         this.price = price;
     }
 
-    // No body. Product cannot answer this question,
-    // so every concrete subclass MUST answer it.
+
     public abstract String getSummary();
 
     public void setId(Long id) {
@@ -30,10 +29,13 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 
     public Long getId() {return id;}
-    public String getName() {return name;} // When commented out, Jackson sees no getter so it skips the field and nothing is displayed.
+    public String getName() {return name;}
     public double getPrice() {return price;}
 }

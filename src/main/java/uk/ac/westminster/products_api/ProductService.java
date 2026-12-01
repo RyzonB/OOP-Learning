@@ -30,7 +30,7 @@ public class ProductService {
     }
 
     public void deleteProduct(Long id){
-        repository.delete(id);
+        repository.findById(id).ifPresent(p -> repository.delete(id));
     }
 
     public List<Product> findByName(String name){
@@ -39,8 +39,6 @@ public class ProductService {
                 .toList();
     }
 
-    // Polymorphism: one call, p.getSummary(), runs a different version per object.
-    // No instanceof, no casts - a new subclass needs zero changes here.
     public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
         for (Product p : repository.findAll()) {
